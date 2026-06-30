@@ -1,0 +1,64 @@
+:root {
+  /* Colors - Light Theme default */
+  --bg-color-raw: 210, 20%, 98%;
+  --bg-color: hsl(var(--bg-color-raw));
+  --surface-color-raw: 210, 20%, 93%;
+  --surface-color: hsl(var(--surface-color-raw));
+  --border-color: hsl(210, 10%, 82%);
+  --text-primary: hsl(210, 24%, 12%);
+  --text-secondary: hsl(210, 16%, 38%);
+  --text-muted: hsl(210, 8%, 55%);
+  --shadow-color: rgba(0, 0, 0, 0.05);
+
+  --btn-bg: hsl(210, 16%, 88%);
+  --btn-bg-hover: hsl(210, 16%, 84%);
+  --btn-text: var(--text-primary);
+  
+  --board-bg: hsl(210, 15%, 85%);
+  --cell-bg: hsl(210, 20%, 90%);
+  --cell-border: hsl(210, 15%, 82%);
+  
+  /* Fonts */
+  --font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Layout Metrics */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  
+  --max-app-width: clamp(320px, 90vw, 480px);
+  --transition-speed: 180ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --max-app-width: clamp(480px, 70vw, 560px);
+  }
+}
+
+[data-theme="dark"] {
+  /* Colors - Dark Theme (Default) */
+  --bg-color-raw: 220, 14%, 7%;
+  --bg-color: hsl(var(--bg-color-raw));
+  --surface-color-raw: 220, 14%, 11%;
+  --surface-color: hsl(var(--surface-color-raw));
+  --border-color: hsl(220, 12%, 18%);
+  --text-primary: hsl(220, 10%, 93%);
+  --text-secondary: hsl(220, 8%, 68%);
+  --text-muted: hsl(220, 6%, 48%);
+  --shadow-color: rgba(0, 0, 0, 0.3);
+
+  --btn-bg: hsl(220, 12%, 18%);
+  --btn-bg-hover: hsl(220, 12%, 24%);
+  --btn-text: var(--text-primary);
+
+  --board-bg: hsl(220, 12%, 10%);
+  --cell-bg: hsl(220, 12%, 13%);
+  --cell-border: hsl(220, 12%, 17%);
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-speed: 0ms !important;
+  }
+}

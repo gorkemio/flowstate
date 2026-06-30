@@ -1,0 +1,161 @@
+.boardWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 1.25rem;
+  flex-grow: 0;
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-app-width);
+  aspect-ratio: 1 / 1;
+  background-color: var(--board-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  display: grid;
+  gap: 0px;
+  overflow: hidden;
+  touch-action: none;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.board:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+
+.cell {
+  position: relative;
+  background-color: var(--cell-bg);
+  border: 0.5px solid var(--cell-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-speed) ease;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--cell-border);
+  opacity: 0.75;
+}
+
+.focused {
+  /* Hide outline and background overlay by default to avoid showing it on mouse/touch clicks */
+}
+
+.board:focus-visible .focused {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .board:focus-visible .focused {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.board:focus-visible .focused::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 2px dashed var(--text-secondary);
+  border-radius: 8px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.hinted::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border: 2px solid var(--text-primary);
+  border-radius: 10px;
+  animation: hintPulse 1.2s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes hintPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.svgLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pathLine {
+  transition: stroke-dasharray var(--transition-speed) ease;
+}
+
+.pathGlow {
+  filter: blur(1px);
+}
+
+.endpointCircle {
+  transform-origin: center;
+  animation: epIn 250ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes epIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.endpointLabel {
+  user-select: none;
+  pointer-events: none;
+  font-family: var(--font-family);
+}
+
+.pulseGlow circle {
+  animation: pulseGlowAnim 1.6s infinite ease-in-out;
+}
+
+@keyframes pulseGlowAnim {
+  0%, 100% {
+    r: 0.3;
+    opacity: 0.2;
+  }
+  50% {
+    r: 0.42;
+    opacity: 0.7;
+  }
+}
+
+.instructions {
+  margin-top: 1rem;
+  min-height: 20px;
+  text-align: center;
+}
+
+.helpText {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}

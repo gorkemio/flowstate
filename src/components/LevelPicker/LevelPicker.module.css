@@ -1,0 +1,127 @@
+.modal {
+  max-width: 440px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem !important;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.closeBtn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  transition: all var(--transition-speed) ease;
+}
+
+.closeBtn:hover {
+  background: var(--btn-bg-hover);
+  color: var(--text-primary);
+}
+
+.packList {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.packSection {
+  margin-bottom: 1.5rem;
+}
+
+.packHeader {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+
+.levelCard {
+  aspect-ratio: 1 / 1;
+  background-color: var(--btn-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0;
+  position: relative;
+  transition: all var(--transition-speed) ease;
+}
+
+.levelCard:hover:not(:disabled) {
+  background-color: var(--btn-bg-hover);
+  border-color: var(--text-secondary);
+}
+
+.active {
+  border: 2px solid var(--text-primary);
+  transform: scale(1.05);
+}
+
+.completed {
+  background-color: rgba(42, 157, 143, 0.15);
+  border-color: hsl(172, 58%, 39%);
+  color: hsl(172, 58%, 45%);
+}
+
+.completed:hover:not(:disabled) {
+  background-color: rgba(42, 157, 143, 0.25);
+}
+
+.locked {
+  background-color: var(--bg-color);
+  border-color: var(--border-color);
+  opacity: 0.35;
+  color: var(--text-muted);
+}
+
+.checkIcon, .lockIcon {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkIcon svg {
+  color: hsl(172, 58%, 39%);
+}
+
+.lockIcon svg {
+  color: var(--text-muted);
+}
+
+.levelNum {
+  margin-bottom: 2px;
+}
